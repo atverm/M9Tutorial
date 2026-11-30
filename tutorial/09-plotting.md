@@ -73,8 +73,10 @@ wrote /tmp/damped.svg, 7847 bytes
 The API is the smallest one that earns its keep: `ClearFigure`,
 `AddLine (xs, ys, colorIndex, label)` for up to four labelled
 series, and `Render (title, xlabel, ylabel)`.  `Render` scales and
-ticks the axes with the same "nice step" rule everywhere, and NaN
-points simply break the line.  (A gap in the data is a gap in the
+ticks a linear axis with the same "nice step" rule everywhere, and NaN
+points simply break the line.  A log axis (`SetLogX`, `SetLogY`) is
+ticked on its decades, or on 1, 2 and 5 of each over one to three
+decades, so a short span still gets labels.  (A gap in the data is a gap in the
 plot, per chapter 5.)  `RenderHeat` does the same for a matrix.  The
 result is a string because chapter 5 already gave us the file
 boundary: `Io.WriteFile`, one checked call.
