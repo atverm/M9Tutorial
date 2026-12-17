@@ -255,7 +255,7 @@ it does not compile:
 ```m9 X4Escape.m9
 MODULE X4Escape ;
 
-(* EXPECT-ERROR: pool-interior pointer escapes its pool *)
+(* EXPECT-ERROR: storage of this activation (an allocation in pool scratch) answered to the caller *)
 (* Chapter 4 shows a program that must NOT compile.  The pool is a
    LOCAL: everything carved from it dies when the procedure returns.
    So a pointer into it must not survive the frame.  In C this is
@@ -288,7 +288,7 @@ END X4Escape.
 ```
 
 ```refusal X4Escape
-X4Escape.m9:24:3: X4Escape.Make: pool-interior pointer escapes its pool: p lives in scratch, which dies with this frame (par 4.3)
+X4Escape.Make: 24: return: storage of this activation (an allocation in pool scratch) answered to the caller
 ```
 
 The type `PTR Point IN scratch` names the pool the pointer lives

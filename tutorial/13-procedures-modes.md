@@ -411,7 +411,7 @@ module state:
 ```m9 X13Keep.m9
 MODULE X13Keep ;
 
-(* EXPECT-ERROR: undeclared retention: borrowed s reaches module state -- declare KEPT s (par 4.1) *)
+(* EXPECT-ERROR: undeclared retention: borrowed s stored into module variable lastLabel -- declare KEPT s *)
 (* Chapter 13 shows a program that must NOT compile.  Remember
    stores its argument in a module variable, so the string is KEPT
    beyond the call.  The heading does not say so.  A caller reading
@@ -435,7 +435,7 @@ END X13Keep.
 ```
 
 ```refusal X13Keep
-X13Keep.m9:17:13: X13Keep.Remember: undeclared retention: borrowed s reaches module state -- declare KEPT s (par 4.1)
+X13Keep.Remember: 17: kept: undeclared retention: borrowed s stored into module variable lastLabel -- declare KEPT s
 ```
 
 The X13Write and X13Keep diagnostics both name the parameter and

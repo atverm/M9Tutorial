@@ -1,6 +1,6 @@
 MODULE X4Escape ;
 
-(* EXPECT-ERROR: pool-interior pointer escapes its pool *)
+(* EXPECT-ERROR: storage of this activation (an allocation in pool scratch) answered to the caller *)
 (* Chapter 4 shows a program that must NOT compile.  The pool is a
    LOCAL: everything carved from it dies when the procedure returns.
    So a pointer into it must not survive the frame.  In C this is
