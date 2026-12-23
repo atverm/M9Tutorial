@@ -62,16 +62,32 @@ chapter does not run on Windows.
 
 ## Whole programs to read
 
-The chapters' examples are small on purpose. Three larger programs
-live in the compiler's repository, each a web page served by M9:
+The chapters' examples are small on purpose. Larger programs live in
+the compiler's repository. Three of them are web pages served by M9:
 
 - [flock](https://github.com/atverm/m9c/tree/main/examples/flock):
   a flock of three thousand sparrows, one `TASK` (a micro thread) a
-  bird. It is the example of tasks, which no chapter covers yet.
+  bird.
 - [paddle](https://github.com/atverm/m9c/tree/main/examples/paddle):
   a bat-and-ball game against the computer.
 - [snake](https://github.com/atverm/m9c/tree/main/examples/snake):
   the grid game.
+
+No chapter covers tasks yet. The flock is one example of them, and
+three more show what else they do:
+
+- [traffic](https://github.com/atverm/m9c/tree/main/examples/traffic):
+  a ring road with a task a car. A master task owns the clock, so a
+  run is the same whatever order the scheduler picks. After each tick
+  `Tsk.For` runs a parallel step on a crew of tasks, and the cars
+  report their trips through a channel to a logger task.
+- [supervision](https://github.com/atverm/m9c/tree/main/examples/supervision):
+  three worker tasks under the library's supervisor `Sup`. A worker
+  that fails is started again from scratch, and the supervisor gives
+  up on an item that keeps failing.
+- [bus](https://github.com/atverm/m9c/tree/main/examples/bus):
+  a message bus for instruments, about 6,200 lines, with an HTTP API
+  and an MQTT broker. Each connection is served by a task of its own.
 
 ## Running the examples yourself
 
